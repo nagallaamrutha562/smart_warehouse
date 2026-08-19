@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Warehouse</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span>🏭</span>
+            <h2>Smart Warehouse</h2>
+        </div>
+
+        <nav>
+
+            <button class="nav-btn active"
+                    onclick="showSection('dashboard', this)">
+                🏠 Dashboard
+            </button>
+
+            <button class="nav-btn"
+                    onclick="showSection('inventory', this)">
+                📦 Inventory Management
+            </button>
+
+            <button class="nav-btn"
+                    onclick="showSection('orders', this)">
+                🛒 Order Management
+            </button>
+
+            <button class="nav-btn"
+                    onclick="showSection('fulfillment', this)">
+                🚚 Fulfillment
+            </button>
+
+            <button class="nav-btn"
+                    onclick="showSection('exceptions', this)">
+                🚨 Exceptions
+            </button>
+
+            <button class="nav-btn"
+                    onclick="showSection('analytics', this)">
+                📊 Analytics
+            </button>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            Smart Warehouse<br>
+            Operations System
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+
+        <!-- ================= DASHBOARD ================= -->
+
+        <section id="dashboard" class="section active">
+
+            <div class="page-header">
+                <div>
+                    <h1>🏭 Smart Warehouse Dashboard</h1>
+                    <p>Warehouse Operations & Order Fulfillment System</p>
+                </div>
+            </div>
+
+            <div class="welcome-card">
+
+                <h2>Welcome 👋</h2>
+
+                <p>
+                    Manage inventory, orders, fulfillment,
+                    exceptions and warehouse analytics from one place.
+                </p>
+
+            </div>
+
+            <h2 class="section-title">
+                Today's Overview
+            </h2>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon">📦</div>
+                    <div>
+                        <h3>160</h3>
+                        <p>Total Products</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🛒</div>
+                    <div>
+                        <h3>120</h3>
+                        <p>Total Orders</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🚚</div>
+                    <div>
+                        <h3>95</h3>
+                        <p>Dispatched</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🚨</div>
+                    <div>
+                        <h3>8</h3>
+                        <p>Exceptions</p>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <h2 class="section-title">
+                Quick Access
+            </h2>
+
+            <div class="quick-grid">
+
+                <button class="quick-card"
+                        onclick="showSection('inventory', this)">
+
+                    <span>📦</span>
+
+                    <h3>Inventory Management</h3>
+
+                    <p>
+                        Monitor stock and reorder levels
+                    </p>
+
+                </button>
+
+
+                <button class="quick-card"
+                        onclick="showSection('orders', this)">
+
+                    <span>🛒</span>
+
+                    <h3>Order Management</h3>
+
+                    <p>
+                        Manage and prioritize orders
+                    </p>
+
+                </button>
+
+
+                <button class="quick-card"
+                        onclick="showSection('fulfillment', this)">
+
+                    <span>🚚</span>
+
+                    <h3>Fulfillment</h3>
+
+                    <p>
+                        Track order fulfillment stages
+                    </p>
+
+                </button>
+
+
+                <button class="quick-card"
+                        onclick="showSection('analytics', this)">
+
+                    <span>📊</span>
+
+                    <h3>Analytics</h3>
+
+                    <p>
+                        View warehouse performance
+                    </p>
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= INVENTORY ================= -->
+
+        <section id="inventory" class="section">
+
+            <div class="page-header">
+
+                <div>
+
+                    <h1>📦 Inventory Management</h1>
+
+                    <p>
+                        Products & Stock Management
+                    </p>
+
+                </div>
+
+                <button class="primary-btn"
+                        onclick="openAddProduct()">
+
+                    ➕ Add Product
+
+                </button>
+
+            </div>
+
+
+            <!-- Inventory Statistics -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        📦
+                    </div>
+
+                    <div>
+                        <h3>160</h3>
+                        <p>Total Products</p>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        🟢
+                    </div>
+
+                    <div>
+                        <h3>145</h3>
+                        <p>In Stock</p>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        🟠
+                    </div>
+
+                    <div>
+                        <h3>12</h3>
+                        <p>Low Stock</p>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        🔴
+                    </div>
+
+                    <div>
+                        <h3>3</h3>
+                        <p>Out of Stock</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Search -->
+
+            <div class="inventory-search">
+
+                <input
+                    type="text"
+                    id="productSearch"
+                    placeholder="🔍 Search products..."
+                    onkeyup="searchProducts()"
+                >
+
+            </div>
+
+
+            <!-- Products -->
+
+            <div class="product-grid">
+
+
+                <!-- Laptop -->
+
+                <div class="product-card">
+
+                    <div class="product-image">
+                        💻
+                    </div>
+
+                    <div class="product-content">
+
+                        <div class="product-header">
+
+                            <h2>Laptop</h2>
+
+                            <span class="status available">
+                                In Stock
+                            </span>
+
+                        </div>
+
+                        <p class="product-id">
+                            Product ID: PRD001
+                        </p>
+
+
+                        <div class="product-details">
+
+                            <div>
+                                <span>📂 Category</span>
+                                <strong>Electronics</strong>
+                            </div>
+
+                            <div>
+                                <span>📦 Stock</span>
+                                <strong>25 Units</strong>
+                            </div>
+
+                            <div>
+                                <span>🔄 Reorder Level</span>
+                                <strong>20 Units</strong>
+                            </div>
+
+                            <div>
+                                <span>💰 Price</span>
+                                <strong>₹55,000</strong>
+                            </div>
+
+                            <div>
+                                <span>📍 Location</span>
+                                <strong>Rack A1</strong>
+                            </div>
+
+                        </div>
+
+
+                        <div class="product-actions">
+
+                            <button
+                                class="small-btn"
+                                onclick="editProduct('Laptop')">
+
+                                ✏️ Edit
+
+                            </button>
+
+                            <button
+                                class="reorder-btn"
+                                onclick="reorderProduct('Laptop')">
+
+                                🔄 Reorder
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Keyboard -->
+
+                <div class="product-card">
+
+                    <div class="product-image">
+                        ⌨️
+                    </div>
+
+                    <div class="product-content">
+
+                        <div class="product-header">
+
+                            <h2>Keyboard</h2>
+
+                            <span class="status available">
+                                In Stock
+                            </span>
+
+                        </div>
+
+                        <p class="product-id">
+                            Product ID: PRD002
+                        </p>
+
+
+                        <div class="product-details">
+
+                            <div>
+                                <span>📂 Category</span>
+                                <strong>Accessories</strong>
+                            </div>
+
+                            <div>
+                                <span>📦 Stock</span>
+                                <strong>80 Units</strong>
+                            </div>
+
+                            <div>
+                                <span>🔄 Reorder Level</span>
+                                <strong>30 Units</strong>
+                            </div>
+
+                            <div>
+                                <span>💰 Price</span>
+                                <strong>₹1,200</strong>
+                            </div>
+
+                            <div>
+                                <span>📍 Location</span>
+                                <strong>Rack A2</strong>
+                            </div>
+
+                        </div>
+
+
+                        <div class="product-actions">
+
+                            <button
+                                class="small-btn"
+                                onclick="editProduct('Keyboard')">
+
+                                ✏️ Edit
+
+                            </button>
+
+                            <button
+                                class="reorder-btn"
+                                onclick="reorderProduct('Keyboard')">
+
+                                🔄 Reorder
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Mouse -->
+
+                <div class="product-card">
+
+                    <div class="product-image">
+                        🖱️
+                    </div>
+
+                    <div class="product-content">
+
+                        <div class="product-header">
+
+                            <h2>Mouse</h2>
+
+                            <span class="status low">
+                                Low Stock
+                            </span>
+
+                        </div>
+
+                        <p class="product-id">
+                            Product ID: PRD003
+                        </p>
+
+
+                        <div class="product-details">
+
+                            <div>
+                                <span>📂 Category</span>
+                                <strong>Accessories</strong>
+                            </div>
+
+                            <div>
+                                <span>📦 Stock</span>
+                                <strong>15 Units</strong>
+                            </div>
+
+                            <div>
+                                <span>🔄 Reorder Level</span>
+                                <strong>25 Units</strong>
+                            </div>
+
+                            <div>
+                                <span>💰 Price</span>
+                                <strong>₹800</strong>
+                            </div>
+
+                            <div>
+                                <span>📍 Location</span>
+                                <strong>Rack B1</strong>
+                            </div>
+
+                        </div>
+
+
+                        <div class="product-actions">
+
+                            <button
+                                class="small-btn"
+                                onclick="editProduct('Mouse')">
+
+                                ✏️ Edit
+
+                            </button>
+
+                            <button
+                                class="reorder-btn warning"
+                                onclick="reorderProduct('Mouse')">
+
+                                🔄 Reorder
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Monitor -->
+
+                <div class="product-card">
+
+                    <div class="product-image">
+                        🖥️
+                    </div>
+
+                    <div class="product-content">
+
+                        <div class="product-header">
+
+                            <h2>Monitor</h2>
+
+                            <span class="status out">
+                                Out of Stock
+                            </span>
+
+                        </div>
+
+                        <p class="product-id">
+                            Product ID: PRD004
+                        </p>
+
+
+                        <div class="product-details">
+
+                            <div>
+                                <span>📂 Category</span>
+                                <strong>Electronics</strong>
+                            </div>
+
+                            <div>
+                                <span>📦 Stock</span>
+                                <strong>0 Units</strong>
+                            </div>
+
+                            <div>
+                                <span>🔄 Reorder Level</span>
+                                <strong>15 Units</strong>
+                            </div>
+
+                            <div>
+                                <span>💰 Price</span>
+                                <strong>₹18,000</strong>
+                            </div>
+
+                            <div>
+                                <span>📍 Location</span>
+                                <strong>Rack B2</strong>
+                            </div>
+
+                        </div>
+
+
+                        <div class="product-actions">
+
+                            <button
+                                class="small-btn"
+                                onclick="editProduct('Monitor')">
+
+                                ✏️ Edit
+
+                            </button>
+
+                            <button
+                                class="reorder-btn danger-btn"
+                                onclick="reorderProduct('Monitor')">
+
+                                🔄 Reorder
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Printer -->
+
+                <div class="product-card">
+
+                    <div class="product-image">
+                        🖨️
+                    </div>
+
+                    <div class="product-content">
+
+                        <div class="product-header">
+
+                            <h2>Printer</h2>
+
+                            <span class="status available">
+                                In Stock
+                            </span>
+
+                        </div>
+
+                        <p class="product-id">
+                            Product ID: PRD005
+                        </p>
+
+
+                        <div class="product-details">
+
+                            <div>
+                                <span>📂 Category</span>
+                                <strong>Office</strong>
+                            </div>
+
+                            <div>
+                                <span>📦 Stock</span>
+                                <strong>40 Units</strong>
+                            </div>
+
+                            <div>
+                                <span>🔄 Reorder Level</span>
+                                <strong>20 Units</strong>
+                            </div>
+
+                            <div>
+                                <span>💰 Price</span>
+                                <strong>₹12,000</strong>
+                            </div>
+
+                            <div>
+                                <span>📍 Location</span>
+                                <strong>Rack C1</strong>
+                            </div>
+
+                        </div>
+
+
+                        <div class="product-actions">
+
+                            <button
+                                class="small-btn"
+                                onclick="editProduct('Printer')">
+
+                                ✏️ Edit
+
+                            </button>
+
+                            <button
+                                class="reorder-btn"
+                                onclick="reorderProduct('Printer')">
+
+                                🔄 Reorder
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Smart Insight -->
+
+            <div class="insight warning">
+
+                <strong>
+                    🤖 Smart Inventory Insight
+                </strong>
+
+                <p>
+                    Mouse stock is below the reorder level and
+                    Monitor is currently out of stock.
+                    The system recommends immediate replenishment.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+<!-- ORDER MANAGEMENT -->
+<section id="orders" class="section">
+
+    <div class="page-header">
+        <div>
+            <h1>🛒 Order Management</h1>
+            <p>Manage, prioritize and track customer orders</p>
+        </div>
+
+        <button class="primary-btn" onclick="openAddOrder()">
+            ➕ New Order
+        </button>
+    </div>
+
+    <!-- ORDER SUMMARY -->
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-icon">🛒</div>
+            <div>
+                <h3 id="totalOrders">120</h3>
+                <p>Total Orders</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🔥</div>
+            <div>
+                <h3 id="highPriority">15</h3>
+                <p>High Priority</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">⏳</div>
+            <div>
+                <h3 id="pendingOrders">10</h3>
+                <p>Pending</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div>
+                <h3 id="completedOrders">95</h3>
+                <p>Completed</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- SEARCH AND FILTER -->
+    <div class="order-tools">
+
+        <input
+            type="text"
+            id="orderSearch"
+            placeholder="🔍 Search Order ID or Product..."
+            onkeyup="searchOrders()"
+        >
+
+        <select id="orderFilter" onchange="filterOrders()">
+            <option value="all">All Orders</option>
+            <option value="Pending">Pending</option>
+            <option value="Processing">Processing</option>
+            <option value="Completed">Completed</option>
+            <option value="Cancelled">Cancelled</option>
+        </select>
+
+    </div>
+
+    <!-- ORDERS TABLE -->
+    <div class="table-card">
+
+        <h2>📋 Recent Orders</h2>
+
+        <table id="ordersTable">
+
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>ORD001</td>
+                    <td>Laptop</td>
+                    <td>2</td>
+                    <td>
+                        <span class="badge danger">High</span>
+                    </td>
+                    <td>
+                        <span class="badge info">Processing</span>
+                    </td>
+                    <td>
+                        <button
+                            class="small-btn"
+                            onclick="updateOrder('ORD001')">
+                            ✏️ Update
+                        </button>
+
+                        <button
+                            class="small-btn danger-btn"
+                            onclick="cancelOrder('ORD001')">
+                            ❌ Cancel
+                        </button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>ORD002</td>
+                    <td>Mouse</td>
+                    <td>10</td>
+                    <td>
+                        <span class="badge normal">Normal</span>
+                    </td>
+                    <td>
+                        <span class="badge warning-badge">Pending</span>
+                    </td>
+                    <td>
+                        <button
+                            class="small-btn"
+                            onclick="updateOrder('ORD002')">
+                            ✏️ Update
+                        </button>
+
+                        <button
+                            class="small-btn danger-btn"
+                            onclick="cancelOrder('ORD002')">
+                            ❌ Cancel
+                        </button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>ORD003</td>
+                    <td>Monitor</td>
+                    <td>3</td>
+                    <td>
+                        <span class="badge danger">High</span>
+                    </td>
+                    <td>
+                        <span class="badge info">Processing</span>
+                    </td>
+                    <td>
+                        <button
+                            class="small-btn"
+                            onclick="updateOrder('ORD003')">
+                            ✏️ Update
+                        </button>
+
+                        <button
+                            class="small-btn danger-btn"
+                            onclick="cancelOrder('ORD003')">
+                            ❌ Cancel
+                        </button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>ORD004</td>
+                    <td>Keyboard</td>
+                    <td>5</td>
+                    <td>
+                        <span class="badge normal">Normal</span>
+                    </td>
+                    <td>
+                        <span class="badge success">Completed</span>
+                    </td>
+                    <td>
+                        <button
+                            class="small-btn"
+                            onclick="updateOrder('ORD004')">
+                            ✏️ Update
+                        </button>
+
+                        <button
+                            class="small-btn danger-btn"
+                            onclick="cancelOrder('ORD004')">
+                            ❌ Cancel
+                        </button>
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- SMART ALLOCATION -->
+    <div class="insight info-box">
+
+        <strong>🧠 Smart Order Allocation</strong>
+
+        <p>
+            High-priority orders are recommended for immediate
+            processing. The system checks stock availability
+            before allocation.
+        </p>
+
+        <button
+            class="primary-btn"
+            onclick="smartAllocation()">
+            🤖 Run Smart Allocation
+        </button>
+
+    </div>
+
+    <!-- ORDER ALERTS -->
+    <div class="insight warning">
+
+        <strong>🚨 Order Alerts</strong>
+
+        <p>
+            ⚠️ 15 high-priority orders require attention.
+        </p>
+
+        <p>
+            ⚠️ 10 orders are currently pending.
+        </p>
+
+    </div>
+
+</section>
+
+
+
+        <!-- ================= FULFILLMENT ================= -->
+
+        <section id="fulfillment" class="section">
+
+            <div class="page-header">
+
+                <div>
+                    <h1>🚚 Order Fulfillment</h1>
+                    <p>Track the complete fulfillment workflow</p>
+                </div>
+
+            </div>
+
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon">📋</div>
+                    <div>
+                        <h3>12</h3>
+                        <p>Picking</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">📦</div>
+                    <div>
+                        <h3>8</h3>
+                        <p>Packing</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div>
+                        <h3>5</h3>
+                        <p>Quality Check</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🚚</div>
+                    <div>
+                        <h3>25</h3>
+                        <p>Dispatched</p>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="workflow-card">
+
+                <h2>🔄 Fulfillment Workflow</h2>
+
+                <div class="workflow">
+
+                    <div class="workflow-step active">
+                        <span>1</span>
+                        <strong>Order Created</strong>
+                    </div>
+
+                    <div class="arrow">→</div>
+
+                    <div class="workflow-step active">
+                        <span>2</span>
+                        <strong>Allocation</strong>
+                    </div>
+
+                    <div class="arrow">→</div>
+
+                    <div class="workflow-step active">
+                        <span>3</span>
+                        <strong>Picking</strong>
+                    </div>
+
+                    <div class="arrow">→</div>
+
+                    <div class="workflow-step">
+                        <span>4</span>
+                        <strong>Packing</strong>
+                    </div>
+
+                    <div class="arrow">→</div>
+
+                    <div class="workflow-step">
+                        <span>5</span>
+                        <strong>Dispatch</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= EXCEPTIONS ================= -->
+
+        <section id="exceptions" class="section">
+
+            <div class="page-header">
+
+                <div>
+                    <h1>🚨 Exceptions Management</h1>
+                    <p>Identify and resolve warehouse problems</p>
+                </div>
+
+            </div>
+
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon">📦</div>
+                    <div>
+                        <h3>5</h3>
+                        <p>Low Stock</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">⏰</div>
+                    <div>
+                        <h3>3</h3>
+                        <p>Delayed Orders</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">❌</div>
+                    <div>
+                        <h3>2</h3>
+                        <p>Quality Issues</p>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="table-card">
+
+                <h2>Active Exceptions</h2>
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Issue</th>
+                            <th>Count</th>
+                            <th>Priority</th>
+                            <th>Action</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>Low Stock</td>
+                            <td>5</td>
+
+                            <td>
+                                <span class="badge danger">
+                                    High
+                                </span>
+                            </td>
+
+                            <td>
+                                <button
+                                    class="small-btn"
+                                    onclick="showNotification('Reorder recommendation generated')">
+
+                                    Review
+
+                                </button>
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+                            <td>Delayed Order</td>
+                            <td>3</td>
+
+                            <td>
+                                <span class="badge danger">
+                                    High
+                                </span>
+                            </td>
+
+                            <td>
+                                <button
+                                    class="small-btn"
+                                    onclick="showNotification('Delayed orders reviewed')">
+
+                                    Review
+
+                                </button>
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+                            <td>Quality Issue</td>
+                            <td>2</td>
+
+                            <td>
+                                <span class="badge warning-badge">
+                                    Medium
+                                </span>
+                            </td>
+
+                            <td>
+                                <button
+                                    class="small-btn"
+                                    onclick="showNotification('Quality issues reviewed')">
+
+                                    Review
+
+                                </button>
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <div class="insight warning">
+
+                <strong>
+                    ⚠️ Smart Insight
+                </strong>
+
+                <p>
+                    Delayed orders need attention to improve
+                    overall fulfillment performance.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= ANALYTICS ================= -->
+
+        <section id="analytics" class="section">
+
+            <div class="page-header">
+
+                <div>
+                    <h1>📊 Warehouse Analytics</h1>
+                    <p>Monitor operational performance</p>
+                </div>
+
+            </div>
+
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon">🛒</div>
+                    <div>
+                        <h3>120</h3>
+                        <p>Total Orders</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div>
+                        <h3>95</h3>
+                        <p>Completed</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">⏰</div>
+                    <div>
+                        <h3>15</h3>
+                        <p>Delayed</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🚨</div>
+                    <div>
+                        <h3>8</h3>
+                        <p>Exceptions</p>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="analytics-card">
+
+                <h2>📈 Order Performance</h2>
+
+                <div class="chart">
+
+                    <div class="bar-container">
+
+                        <div
+                            class="bar completed"
+                            style="height: 90%;">
+
+                            <span>95</span>
+
+                        </div>
+
+                        <p>Completed</p>
+
+                    </div>
+
+
+                    <div class="bar-container">
+
+                        <div
+                            class="bar delayed"
+                            style="height: 35%;">
+
+                            <span>15</span>
+
+                        </div>
+
+                        <p>Delayed</p>
+
+                    </div>
+
+
+                    <div class="bar-container">
+
+                        <div
+                            class="bar exception"
+                            style="height: 20%;">
+
+                            <span>8</span>
+
+                        </div>
+
+                        <p>Exceptions</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="insight info-box">
+
+                <strong>
+                    💡 Smart Insight
+                </strong>
+
+                <p>
+                    The system identifies low-stock products,
+                    delayed orders and operational bottlenecks
+                    to support better warehouse decisions.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Notification -->
+
+    <div id="notification"
+         class="notification">
+    </div>
+
+
+    <script src="script.js"></script>
+    <!-- ADD PRODUCT MODAL -->
+<div id="addProductModal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <div>
+                <h2>➕ Add New Product</h2>
+                <p>Add a new product to inventory</p>
+            </div>
+
+            <button class="close-btn" onclick="closeAddProduct()">
+                ✕
+            </button>
+        </div>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Product Name</label>
+                <input
+                    type="text"
+                    id="productName"
+                    placeholder="Enter product name"
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Product ID</label>
+                <input
+                    type="text"
+                    id="productId"
+                    placeholder="Example: PRD006"
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Category</label>
+
+                <select id="productCategory">
+                    <option value="">Select Category</option>
+                    <option>Electronics</option>
+                    <option>Accessories</option>
+                    <option>Office</option>
+                    <option>Furniture</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Stock Quantity</label>
+                <input
+                    type="number"
+                    id="productStock"
+                    placeholder="Enter quantity"
+                    min="0"
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Reorder Level</label>
+                <input
+                    type="number"
+                    id="productReorder"
+                    placeholder="Enter reorder level"
+                    min="0"
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Price</label>
+                <input
+                    type="number"
+                    id="productPrice"
+                    placeholder="₹ Enter price"
+                    min="0"
+                >
+            </div>
+
+            <div class="form-group full-width">
+                <label>Warehouse Location</label>
+
+                <select id="productLocation">
+                    <option value="">Select Rack</option>
+                    <option>Rack A1</option>
+                    <option>Rack A2</option>
+                    <option>Rack B1</option>
+                    <option>Rack B2</option>
+                    <option>Rack C1</option>
+                    <option>Rack C2</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="modal-actions">
+
+            <button
+                class="cancel-btn"
+                onclick="closeAddProduct()">
+                Cancel
+            </button>
+
+            <button
+                class="primary-btn"
+                onclick="addProduct()">
+                ➕ Add Product
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
